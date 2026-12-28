@@ -1,6 +1,6 @@
 # dokku pushpin [![Build Status](https://img.shields.io/github/actions/workflow/status/dokku/dokku-pushpin/ci.yml?branch=master&style=flat-square "Build Status")](https://github.com/dokku/dokku-pushpin/actions/workflows/ci.yml?query=branch%3Amaster) [![IRC Network](https://img.shields.io/badge/irc-libera-blue.svg?style=flat-square "IRC Libera")](https://webchat.libera.chat/?channels=dokku)
 
-Official pushpin plugin for dokku. Currently defaults to installing [fanout/pushpin 1.42.0-1](https://hub.docker.com/r/fanout/pushpin/).
+Official pushpin plugin for dokku. Currently defaults to installing [fanout/pushpin 1.42.0-2](https://hub.docker.com/r/fanout/pushpin/).
 
 ## Requirements
 
@@ -93,7 +93,7 @@ dokku pushpin:create lollipop
 You can also specify the image and image version to use for the service. It *must* be compatible with the fanout/pushpin image.
 
 ```shell
-dokku pushpin:create lollipop --image "fanout/pushpin" --image-version "1.42.0-1"
+dokku pushpin:create lollipop --image "fanout/pushpin" --image-version "1.42.0-2"
 ```
 
 An image other than fanout/pushpin has no version to fall back on, because the version this plugin pins belongs to fanout/pushpin, so name one alongside it.
@@ -1122,6 +1122,10 @@ dokku pushpin:links lollipop
 ```
 
 Renaming an app moves its link onto the new name, and cloning an app links the clone as well as the original.
+
+### Sharing a single container between several apps
+
+Giving each app a database or a user of its own within one Pushpin service is not supported. Every app linked to a service is given the same url and shares everything in it, so create a service, which is a container of its own, for each app that needs to be kept apart.
 
 ### Service properties
 
